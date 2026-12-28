@@ -10,11 +10,30 @@ You have five minutes to get the tower back on the air.
 
 ## Take your seats
 
-Open the [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and launch the lab. Copy both lines together into the lab terminal. Wait for **Hunt ready**.
+Open the [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and launch the lab. Copy the whole block into the lab terminal and wait for **Hunt ready**.
 
 ```sh
+sh <<'HUNT'
+set -eu
 image=$(docker images --format '{{.Repository}} {{.ID}}' | awk 'tolower($1) ~ /jenkins/ {print $2; exit}')
-docker create --name tower --label kuava.hunt=tower --entrypoint /bin/sh "${image:-alpine:3.22}" -c 'printf "CODE: KUAVA-%.6s\n" "$(cat /proc/sys/kernel/random/uuid)"' && echo "Hunt ready"
+stations=$(printf '%s\n' radar-21 tower-12 tower-21 relay-21 tower-20 |
+  awk 'BEGIN {srand()} {print rand(), $0}' | sort -n | cut -d ' ' -f2)
+for station in $stations; do
+  if docker container inspect "$station" >/dev/null 2>&1; then
+    [ "$(docker inspect -f '{{ index .Config.Labels "kuava.hunt" }}' "$station")" = flight21 ] && continue
+    echo "Name already taken: $station. Use a fresh lab." >&2
+    exit 1
+  fi
+  docker create --name "$station" --label kuava.hunt=flight21 -e STATION="$station" \
+    --entrypoint /bin/sh "${image:-alpine:3.22}" -c '
+      if [ "${STATION%-*}" = tower ] && [ "${STATION#*-}" = 21 ]; then
+        printf "CODE: KUAVA-%.6s\n" "$(cat /proc/sys/kernel/random/uuid)"
+      else
+        echo DEADEND
+      fi' >/dev/null
+done
+echo "Hunt ready"
+HUNT
 ```
 
 <details>
@@ -32,9 +51,9 @@ curl -fsSL https://raw.githubusercontent.com/omarIbrahimov/kuava-docker-hunt/mai
 
 The last shift left a note beside the radio.
 
-> The tower runs in a Docker container. Check the full list of containers, including the ones that aren’t running. You’ll recognize ours by its name.
+> Five stations are offline. List all containers, including the ones that haven’t started. Look for the station the pilot called, paired with the flight number. Watch out for reversed digits.
 >
-> When you start it, attach your terminal so you can hear the transmission. The tower sends the code once, then goes quiet.
+> Start your choice with your terminal attached. If you hear **DEADEND**, try another station. The right one will transmit the landing code and go quiet.
 
 Your partner picks up the radio. “KUAVA 21, stand by.”
 
