@@ -1,33 +1,29 @@
-# KUAVA Docker Hunt
+# KUAVA Docker Hunt · The Last Transmission
 
 **5 minutes · Work in pairs**
 
-The control tower is offline. Start it and show the instructor the `CODE` line.
+> “Tower, this is KUAVA 21. We’re five minutes from the airfield. Do you copy?”
 
-### Set up once
+Your partner turns up the radio. Static. A power cut has knocked the control tower offline, and the crew is waiting for a landing code.
 
-Open [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and click **Open Docker Lab**. In the lab terminal, paste this line and wait for **Hunt ready**.
+You have five minutes to get the tower back on the air.
+
+## Take your seats
+
+Open the [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and launch the lab. Paste this line into the terminal and wait for **Hunt ready**.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/omarIbrahimov/kuava-docker-hunt/main/setup.sh | sh
 ```
 
-### 1. Find the tower
+## Recover the code
 
-List all containers, including the ones that haven’t started yet.
+The last shift left a note beside the radio.
 
-```sh
-docker ps -a
-```
+> The tower runs in a Docker container. Check the full list of containers, including the ones that aren’t running. You’ll recognize ours by its name.
+>
+> When you start it, attach your terminal so you can hear the transmission. The tower sends the code once, then goes quiet.
 
-Look for `tower` in the **NAMES** column. Its status should be `Created`.
+Your partner picks up the radio. “KUAVA 21, stand by.”
 
-### 2. Start the tower
-
-```sh
-docker start -a tower
-```
-
-The `-a` flag here attaches your terminal to the container so you can read its transmission. Show your partner the code, then show the instructor.
-
-The tower exits after printing the code. That’s expected.
+**Find the code and show it to your instructor before the five minutes are up.**
