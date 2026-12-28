@@ -36,17 +36,6 @@ echo "Hunt ready"
 HUNT
 ```
 
-<details>
-<summary>Already using Docker on your laptop? Use this setup instead.</summary>
-
-Run this once in a Bash terminal with GitHub access.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/omarIbrahimov/kuava-docker-hunt/main/setup.sh | sh
-```
-
-</details>
-
 ## Recover the code
 
 The last shift left a note beside the radio.
