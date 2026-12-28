@@ -10,11 +10,23 @@ You have five minutes to get the tower back on the air.
 
 ## Take your seats
 
-Open the [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and launch the lab. Paste this line into the terminal and wait for **Hunt ready**.
+Open the [LabEx Docker Playground](https://labex.io/playgrounds/docker), sign in and launch the lab. Copy both lines together into the lab terminal. Wait for **Hunt ready**.
+
+```sh
+image=$(docker images --format '{{.Repository}} {{.ID}}' | awk 'tolower($1) ~ /jenkins/ {print $2; exit}')
+docker create --name tower --label kuava.hunt=tower --entrypoint /bin/sh "${image:-alpine:3.22}" -c 'printf "CODE: KUAVA-%.6s\n" "$(cat /proc/sys/kernel/random/uuid)"' && echo "Hunt ready"
+```
+
+<details>
+<summary>Already using Docker on your laptop? Use this setup instead.</summary>
+
+Run this once in a Bash terminal with GitHub access.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/omarIbrahimov/kuava-docker-hunt/main/setup.sh | sh
 ```
+
+</details>
 
 ## Recover the code
 
